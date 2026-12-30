@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banshee</title>
+<meta name="description" content="Banshee plays a console game on your Windows PC, from your own copy of it.">
+<meta name="theme-color" content="#070809">
+<link rel="icon" href="assets/banshee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#cfd5db"/><stop offset=".52" stop-color="#aab2bb"/><stop offset="1" stop-color="#e3e7eb"/>
+  </linearGradient>
+  <!-- One drawing, used by the loader and the first screen. Each part moves by itself. -->
+  <symbol id="hood" viewBox="0 0 1024 1024" overflow="visible">
+    <g class="shake">
+      <path class="cloth" fill="url(#silver)" d="M512 156C392 180 324 290 320 440C316 570 276 676 188 768C246 768 292 754 332 730C314 786 286 824 244 860C322 862 380 836 426 790C436 830 432 862 416 896C470 886 500 852 512 806C524 852 554 886 608 896C592 862 588 830 598 790C644 836 702 862 780 860C738 824 710 786 692 730C732 754 778 768 836 768C748 676 708 570 704 440C700 290 632 180 512 156z"/>
+      <path class="fold" d="M508 162C424 250 372 350 366 480C362 590 322 690 250 756M516 162C600 250 652 350 658 480C662 590 702 690 774 756"/>
+      <path class="face" fill="#0a0b0d" d="M512 306C432 330 392 410 394 500C396 600 452 684 512 716C572 684 628 600 630 500C632 410 592 330 512 306z"/>
+      <path class="eyes" fill="#fff" d="M426 462L494 500L486 526Q432 516 426 462zM598 462L530 500L538 526Q592 516 598 462z"/>
+      <path class="mouth" fill="url(#silver)" d="M512 562C482 566 468 598 474 634C479 664 496 684 512 694C528 684 545 664 550 634C556 598 542 566 512 562z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="loader" role="status" aria-label="Loading">
+  <svg class="scream" viewBox="-260 -120 1544 1544" aria-hidden="true">
+    <g class="rings"><circle cx="512" cy="628" r="300"/><circle cx="512" cy="628" r="300"/><circle cx="512" cy="628" r="300"/></g>
+    <use href="#hood" width="1024" height="1024"/>
+  </svg>
+</div>
+
+<header>
+  <a class="brand" href="#top"><img src="assets/banshee.svg" alt="" width="30" height="33">Banshee</a>
+  <nav aria-label="Main">
+    <a href="#launcher">Launcher</a>
+    <a href="#frames">Frame rate</a>
+    <a href="#cards">Graphics cards</a>
+    <a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="words">
+    <h1>Your console game, on your PC</h1>
+    <p>Banshee turns the copy you own into a Windows program. You pick the frame rate, the upscaler and the controls.</p>
+    <a class="button" href="#launcher">See the launcher</a>
+    <a class="button quiet" href="#how">How it works</a>
+  </div>
+  <svg class="figure" viewBox="-260 -120 1544 1544" aria-hidden="true">
+    <g class="still"><circle cx="512" cy="628" r="430"/><circle cx="512" cy="628" r="560"/><circle cx="512" cy="628" r="720"/><circle cx="512" cy="628" r="910"/></g>
+    <use href="#hood" width="1024" height="1024"/>
+  </svg>
+</section>
+
+<section class="launcher" id="launcher">
+  <div class="wrap">
+    <div class="head">
+      <h2>Every setting is a tile</h2>
+      <p>Press a tile to change it. A controller works from the first screen, so you can stay on the couch.</p>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="Launcher page">
+        <button type="button" data-page="quick" aria-pressed="true">Quick</button>
+        <button type="button" data-page="picture" aria-pressed="false">Picture</button>
+        <button type="button" data-page="display" aria-pressed="false">Display</button>
+        <button type="button" data-page="controls" aria-pressed="false">Controls</button>
+      </div>
+      <button type="button" class="daynight" id="daynight" aria-pressed="false">Light Mode</button>
+    </div>
+    <figure>
+      <div class="pan" tabindex="0" role="group" aria-label="Launcher picture"><img id="shot" src="assets/quick-night.webp" width="1475" height="748" alt="The launcher's Quick page: a large preset tile beside tiles for resolution, frame rate, upscaler, frame generation, ray tracing and HDR."></div>
+      <figcaption id="caption">One tile sets the whole picture. The six beside it change one thing each.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="frames light" id="frames">
+  <div class="wrap">
+    <div class="head">
+      <h2>What a tenth of a second looks like</h2>
+      <p>One banshee for every frame. The more of them, the sooner you see what your thumbs just did.</p>
+    </div>
+    <fieldset class="pick">
+      <legend>Frame rate</legend>
+      <label><input type="radio" name="fps" value="30"><span>30</span></label>
+      <label><input type="radio" name="fps" value="40"><span>40</span></label>
+      <label><input type="radio" name="fps" value="50"><span>50</span></label>
+      <label><input type="radio" name="fps" value="60" checked><span>60</span></label>
+      <label><input type="radio" name="fps" value="120"><span>120</span></label>
+    </fieldset>
+    <div class="tenth" id="tenth" role="img" aria-label="6 frames in a tenth of a second"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="scale" aria-hidden="true"><span>0</span><span>50 ms</span><span>100 ms</span></div>
+    <p class="result"><strong id="ms">16.7 ms</strong> <span id="msnote">to draw each frame, half the time a 30 fps game gets.</span></p>
+  </div>
+</section>
+
+<section class="upscale" id="upscaling">
+  <div class="wrap two">
+    <div>
+      <h2>Draw less, show 4K</h2>
+      <p>An upscaler draws a smaller picture and rebuilds the rest from earlier frames. The box shows how much of a 4K screen your card really draws.</p>
+      <ul class="modes">
+        <li><b>Native</b><span>3840 × 2160</span><em>100%</em></li>
+        <li><b>Quality</b><span>2560 × 1440</span><em>44%</em></li>
+        <li><b>Balanced</b><span>2227 × 1253</span><em>34%</em></li>
+        <li><b>Performance</b><span>1920 × 1080</span><em>25%</em></li>
+      </ul>
+      <p class="small">NVIDIA DLSS, AMD FSR, Intel XeSS or the game's own. Banshee picks one to suit your card.</p>
+    </div>
+    <svg class="boxes" viewBox="0 0 640 360" role="img" aria-label="Four boxes drawn to scale inside a 4K screen: Native fills it, Quality 44 percent, Balanced 34 percent, Performance 25 percent.">
+      <rect width="640" height="360" fill="#24272b"/>
+      <rect y="120" width="426.7" height="240" fill="#5b6168"/>
+      <rect y="151.2" width="371.2" height="208.8" fill="#99a1a9"/>
+      <rect y="180" width="320" height="180" fill="#f2f4f6"/>
+      <g font-size="17" font-weight="600"><text x="16" y="30" fill="#fff">Native</text><text x="16" y="143" fill="#fff">Quality</text><text x="16" y="172" fill="#0a0b0d">Balanced</text><text x="16" y="206" fill="#0a0b0d">Performance</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="tiles">
+  <div class="wrap grid">
+    <article class="wide ribbon"><h3>Change it while you play</h3><p>F10 opens the same settings over the game. Set something there and the launcher shows it too.</p></article>
+    <article><p class="big">2x, 3x, 4x</p><h3>Frame generation</h3><p>Adds frames in between for smoother motion. 3x and 4x need a newer card.</p></article>
+    <article><p class="big">12</p><h3>Languages</h3><p>The launcher and menus come in English, German, French, Spanish, Italian, Polish, Czech, Turkish, Russian, Brazilian Portuguese and two kinds of Chinese.</p></article>
+    <article><p class="big keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></p><h3>Keyboard and mouse</h3><p>Every action has a key you can change, and the button hints follow whatever you last touched.</p></article>
+    <article class="silver"><p class="big">F9</p><h3>Performance counter</h3><p>Shows the frame rate in a corner, small or medium.</p></article>
+  </div>
+</section>
+
+<section class="how light" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How a console game becomes a PC game</h2>
+      <p>It happens on your PC, from your files. The slow part, preparing the shaders, is done before you play.</p>
+    </div>
+    <div class="flow">
+      <div class="from"><h3>In your copy</h3></div><div class="via"><h3>Banshee</h3></div><div class="to"><h3>On your PC</h3></div>
+      <div class="from">The game's code</div><div class="via">rebuilds it</div><div class="to">A Windows program</div>
+      <div class="from">Console shaders</div><div class="via">translates them</div><div class="to">Shaders your card can run</div>
+      <div class="from">Calls to the console's system</div><div class="via">answers them</div><div class="to">Windows and Direct3D 12</div>
+      <div class="from">Controller input</div><div class="via">adds to it</div><div class="to">Controller, keyboard and mouse</div>
+    </div>
+  </div>
+</section>
+
+<section class="cards" id="cards">
+  <div class="wrap">
+    <div class="head">
+      <h2>Will it run on my card?</h2>
+      <p>You need Windows 10 or 11 and a card with mesh shaders. These have them.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Card</th><th scope="col">Ray tracing</th><th scope="col">DLSS</th><th scope="col">FSR, XeSS</th><th scope="col">DLSS frame generation</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GeForce GTX 16</th><td>No</td><td>No</td><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">GeForce RTX 20, 30</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">GeForce RTX 40, 50</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Radeon RX 6000 or newer</th><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Intel Arc</th><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Most of our testing is done on NVIDIA cards.</p>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap two">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>Does Banshee come with the game?</summary><p>No. You need your own copy, and Banshee works from the files in it.</p></details>
+      <details><summary>Where do I download it?</summary><p>There is no public download right now.</p></details>
+      <details><summary>Why does the first start take so long?</summary><p>Banshee prepares thousands of shaders for your graphics card. It keeps them, so later starts are much shorter.</p></details>
+      <details><summary>Does it change my game files?</summary><p>No. It reads them and keeps everything it makes in a folder of its own.</p></details>
+      <details><summary>Who made it?</summary><p>Banshee Dev, building on open-source work by a lot of people. It is under the GPL 3.0 licence.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <button type="button" id="again" aria-label="Play the scream again"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#hood" width="1024" height="1024"/></svg><span>Scream</span></button>
+    <p><a href="../">More projects</a><br>Banshee is an independent project. It is not made, approved or sponsored by any game publisher, console maker or graphics card maker. Product names belong to their owners and are used only to say what works with what.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
