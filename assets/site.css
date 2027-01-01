@@ -46,6 +46,12 @@ section{scroll-margin-top:48px}
 .tgl .moon{display:none}
 :root[data-theme="dark"] .tgl .sun{display:none}
 :root[data-theme="dark"] .tgl .moon{display:block}
+.bsh img{width:15px;height:17px;opacity:.85;filter:drop-shadow(0 0 .7px rgba(0,0,0,.7));transition:opacity .3s,filter .3s}
+.bsh:hover,.bsh:focus-visible{background:none}
+.bsh:hover img,.bsh:focus-visible img{opacity:1;filter:drop-shadow(0 0 .7px rgba(0,0,0,.7)) drop-shadow(0 0 5px rgba(220,226,232,.95))}
+@media (prefers-reduced-motion:no-preference){.bsh img{animation:bsh-breathe 7s ease-in-out infinite}.bsh:hover img,.bsh:focus-visible img{animation:bsh-shiver .5s ease-in-out}}
+@keyframes bsh-breathe{0%,70%,100%{opacity:.85}85%{opacity:1}}
+@keyframes bsh-shiver{0%,100%{transform:none}20%{transform:translateX(-1px) rotate(-5deg)}40%{transform:translateX(1px) rotate(5deg)}60%{transform:translateX(-1px) rotate(-3deg)}80%{transform:translateX(1px) rotate(2deg)}}
 
 /* TYPE */
 .eyebrow{font-size:21px;font-weight:600;letter-spacing:.004em;color:var(--text)}
